@@ -5,10 +5,10 @@ Memory-safety vulnerability research in open-source C/C++ software, by **Leyth M
 network parsers — through **manual source-code auditing** and **coverage-guided fuzzing** — write
 the fix, validate it under AddressSanitizer, and disclose it responsibly upstream.
 
-> **Summary:** 1 fix merged (TagLib) and **10 memory-safety fixes under review across two
-> medical-imaging projects** — 7 in **GDCM** (including a **remotely-triggerable stack buffer
-> overflow** in its DICOM network stack) and 3 in **dcm2niix**, the standard neuroimaging
-> DICOM→NIfTI converter.
+> **Summary:** a merged fix in **TagLib** and **7 memory-safety fixes under review in GDCM**
+> (including a **remotely-triggerable stack buffer overflow** in its DICOM network stack), plus
+> **3 memory-safety bugs independently found in dcm2niix** (the standard neuroimaging DICOM→NIfTI
+> converter) that its maintainer had already fixed in the development branch.
 
 ---
 
@@ -77,11 +77,13 @@ a duplicate** of an existing report.
 | Project | Where it runs | Bug | Status |
 |---------|---------------|-----|--------|
 | [**TagLib #1496**](https://github.com/taglib/taglib/pull/1496) | KDE audio-metadata library (Amarok, Clementine, many music apps) | Signed-integer-overflow (UB) in the Shorten decoder | ✅ **merged** |
-| [**dcm2niix #1065**](https://github.com/rordenlab/dcm2niix/pull/1065) (DICOM→NIfTI converter) | embedded NanoJPEG baseline-JPEG decoder | heap **OOB read** — APP-marker handler ignores a length error before `memcmp` | 🔎 under review |
+| **dcm2niix** [#1065](https://github.com/rordenlab/dcm2niix/pull/1065) (DICOM→NIfTI converter) | embedded NanoJPEG baseline-JPEG decoder | heap **OOB read** — APP-marker handler ignores a length error before `memcmp` | already fixed upstream (dev) |
 
 ### dcm2niix — DICOM parser (manual audit)
 
 dcm2niix is the standard DICOM→NIfTI converter used across neuroimaging research (fMRIPrep, FreeSurfer, BIDS).
+These were real bugs I found by audit; the maintainer had **already fixed all of them in the `development` branch**,
+so the PRs were closed — a reminder to always diff against the active branch before filing.
 
 | PR | Bug | Class | Reached by |
 |----|-----|-------|-----------|
