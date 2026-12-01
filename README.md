@@ -85,3 +85,10 @@ a duplicate** of an existing report.
 All issues were reported through the projects' public trackers with a clear root-cause analysis,
 AddressSanitizer evidence, and a proposed fix. No weaponized or crafted-exploit artifacts were
 published. Where a finding turned out to duplicate an existing report, I withdrew it.
+
+## AI assistance
+
+This research is conducted with substantial AI assistance. I use **Claude** (Anthropic) to help
+audit source code, analyze crashes, and draft the fixes and writeups; I set the direction and
+targets and handle the upstream reporting. Every fix is validated under AddressSanitizer before
+submission, and all commits carry a `Co-Authored-By: Claude` trailer to reflect this.
